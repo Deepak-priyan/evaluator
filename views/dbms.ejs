@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBMS</title>
+</head>
+<body>
+    <%if(locals.questionInfo) { %>
+        <h1>Question:<%=questionInfo.question%></h1>
+         <label for="optionA"> Option A</label><button id="optionA"><%=questionInfo.option_a%></button>
+         <label for="optionA"> Option B</label><button id="optionA"><%=questionInfo.option_b%></button>
+         <label for="optionA"> Option C</label><button id="optionA"><%=questionInfo.option_c%></button>
+         <label for="optionA"> Option D</label><button id="optionA"><%=questionInfo.option_d%></button>
+         <button>Submit</button>
+    
+    <% }else{%>
+        <form action="/test" method="POST">
+            <h1>Lets start the Game!....</h1>
+            <input  id="gameType" type="hidden" value="dbms" name="gameType">
+
+            <label for="difficulty">Select Difficulty:</label>
+            <select id="difficulty" name="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+            <input type="submit" value="Generate Questions">
+        </form>
+    <%}%>
+</body>
+</html>

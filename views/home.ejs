@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    <h1>Hi <%=userDetails.username %></h1>
+    <p>Java Score: <%=userDetails.total_java_score %></p>
+    <p>DBMS Score: <%=userDetails.total_dbms_score %></p>
+    <p>Aptitude Score: <%=userDetails.total_aptitude_score %></p>
+    <h1>Select Game</h1>
+    <a href="/testhome?type=aptitude"><button>Aptitude</button></a>
+    <a href="/testhome?type=java"><button>Java</button></a>
+    <a href="/testhome?type=dbms"><button>DBMS</button></a>
+</body>
+</html>
