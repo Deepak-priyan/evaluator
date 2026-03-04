@@ -102,8 +102,16 @@ app.post("/register",async(req,res)=>{
 app.post("/signIn",async(req,res)=>{
     const userName =req.body.userName;
     const pass=req.body.pass;
-    console.log(userName);
-    console.log(pass);
+    try{
+      const result1= await db.query("SELECT * FROM users WHERE username=$1",[userName]);
+      const userDetails=result1.rows[0];
+      console.log(userDetails)
+      res.render("home.ejs",{userDetails});  
+    }
+    catch(error)
+    {
+        console.log(error);
+    }
 });
 
 
